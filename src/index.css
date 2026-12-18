@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/montserrat';
+
+@theme {
+  --font-sans: 'Montserrat Variable', 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+  --color-blue: #1c00ff;
+  --color-navy: #0e007f;
+  --color-mint: #00ffc8;
+  --color-lavender: #bab2ff;
+  --color-ink: #08070c;
+  --color-mist: #f4f3ff;
+  --color-line: #e4e1f7;
+  --color-muted: #5b5873;
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply font-sans text-ink bg-white;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 2px;
+  }
+  input,
+  select,
+  textarea {
+    @apply text-base;
+  }
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 min-h-11;
+}
+@utility btn-primary {
+  @apply btn bg-blue text-white hover:bg-navy;
+}
+@utility btn-mint {
+  @apply btn bg-mint text-ink hover:bg-[#00e0b0];
+}
+@utility btn-ghost {
+  @apply btn border border-line bg-white text-ink hover:border-blue hover:text-blue;
+}
+@utility btn-dark {
+  @apply btn bg-ink text-white hover:bg-navy;
+}
+@utility card {
+  @apply rounded-2xl border border-line bg-white;
+}
+@utility field {
+  @apply w-full rounded-xl border border-line bg-white px-3.5 py-2.5 outline-none transition focus:border-blue focus:ring-2 focus:ring-blue/20;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-semibold text-ink;
+}
+@utility eyebrow {
+  @apply text-xs font-bold uppercase tracking-[0.14em] text-blue;
+}
+@utility container-y {
+  @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+}
